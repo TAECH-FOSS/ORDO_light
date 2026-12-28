@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Set up the development environment",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/setup-dev.sh",
+      "problemMatcher": []
+    },
+    {
+      "label": "Check (format, linter, types, tests)",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/check.sh",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check in the installed browsers",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/check-browsers.sh",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build the Organiser",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/ordo-light organiser build --language ${input:language}",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "language",
+      "type": "pickString",
+      "description": "Language of the user interface",
+      "options": ["en", "de"],
+      "default": "en"
+    }
+  ]
+}

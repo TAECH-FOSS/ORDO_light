@@ -1,0 +1,4 @@
+# All text files use LF line endings, on every operating system.
+* text=auto eol=lf
+
+*.png binary

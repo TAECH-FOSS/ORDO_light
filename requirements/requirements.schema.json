@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requirements.schema.json",
+  "title": "ORDO light requirements",
+  "type": "object",
+  "required": [
+    "version",
+    "requirements"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirement"
+      }
+    }
+  },
+  "$defs": {
+    "requirement": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "description",
+        "kind",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(ORG|UI|DATA|REPO)-[0-9]{3}$",
+          "description": "Unique, stable identifier. ORG = behaviour of the Organiser, UI = its design and layout, DATA = data files, REPO = project conventions."
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "functional",
+            "design",
+            "convention"
+          ],
+          "description": "functional = behaviour of a tool; design = look and layout; convention = rule for working on the project."
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "agreed",
+            "implemented",
+            "obsolete"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "IDs of related requirements."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "$schema": "./requirements.schema.json",
+  "version": "0.1.0",
+  "requirements": [
+    {
+      "id": "ORG-001",
+      "title": "Single HTML file",
+      "description": "The Organiser is one HTML file without external dependencies. It is opened locally in the browser and needs no server, installation or account.",
+      "kind": "functional",
+      "status": "implemented",
+      "rationale": "The groups using it cannot change anything on their cloud service."
+    },
+    {
+      "id": "ORG-002",
+      "title": "Generated from the command line",
+      "description": "`ordo-light organiser build` generates the HTML file. Name of the organisation, logo, language and output folder are arguments, so that other groups can create their own version.",
+      "kind": "functional",
+      "status": "implemented"
+    },
+    {
+      "id": "ORG-003",
+      "title": "Language of the user interface",
+      "description": "English is the default. Further languages are text files in `locales/`; all of them contain the same keys. The program and the data format contain no visible text.",
+      "kind": "functional",
+      "status": "implemented",
+      "related": [
+        "ORG-002",
+        "REPO-001"
+      ]
+    },
+    {
+      "id": "ORG-004",
+      "title": "Dates relative to a key date",
+      "description": "Recurring tasks are given in weeks relative to the week of the key date of their project, or of a key date of their own. One-off tasks have fixed dates.",
+      "kind": "functional",
+      "status": "implemented"
+    },
+    {
+      "id": "ORG-005",
+      "title": "States of a task",
+      "description": "A task has one of eight states. Status: open, in progress, done, cancelled. Time: not started (the period has begun, the task is still open), overdue (the period is over). Date missing: no date, no key date. Tasks that are done or cancelled are never overdue.",
+      "kind": "functional",
+      "status": "implemented"
+    },
+    {
+      "id": "ORG-006",
+      "title": "Merging parallel versions",
+      "description": "Versions saved in parallel are merged field by field, compared with their latest common ancestor. If both changed the same field, the previous value stays until somebody decides (ORG-020). For this the whole data folder is always opened, never a single file.",
+      "kind": "functional",
+      "status": "implemented",
+      "related": [
+        "DATA-001"
+      ]
+    },
+    {
+      "id": "ORG-007",
+      "title": "Restarting a project",
+      "description": "A project can be restarted with a new key date: recurring tasks are open again, one-off tasks and notes optionally included. Milestones move by the same distance as the key date.",
+      "kind": "functional",
+      "status": "implemented",
+      "related": [
+        "ORG-004"
+      ]
+    },
+    {
+      "id": "ORG-008",
+      "title": "Tidying up the data folder",
+      "description": "The program names the files that may be deleted: older than 30 days, never the latest 5, never while parallel versions are unmerged.",
+      "kind": "functional",
+      "status": "implemented",
+      "related": [
+        "ORG-006"
+      ]
+    },
+    {
+      "id": "ORG-009",
+      "title": "Supported browsers",
+      "description": "The Organiser works equally well in Edge, Chrome, Safari and Firefox, on screens from 13 inches upwards.",
+      "kind": "functional",
+      "status": "agreed"
+    },
+    {
+      "id": "ORG-010",
+      "title": "Warning about unsaved changes",
+      "description": "The browser warns when the page is closed with unsaved changes. A draft is kept in the browser.",
+      "kind": "functional",
+      "status": "implemented"
+    },
+    {
+      "id": "ORG-011",
+      "title": "Structure of a plan",
+      "description": "Projects consist of work packages, work packages of tasks. Work packages are defined in the project and then selected in the task; a task may also have none. A project has a key date and up to two people responsible, a task any number of people assigned. Milestones of a project have a name and a fixed date. One entry can stand for the whole group; its tasks concern everybody.",
+      "kind": "functional",
+      "status": "implemented"
+    },
+    {
+      "id": "ORG-012",
+      "title": "Choosing one's name",
+      "description": "After opening the data, the program asks once per session who is working. The name chosen last is preselected; looking without a name is possible, saving is not. The initials are recorded with every version and note.",
+      "kind": "functional",
+      "status": "implemented",
+      "related": [
+        "DATA-001"
+      ]
+    },
+    {
+      "id": "ORG-013",
+      "title": "Handling the files by hand",
+      "description": "The user downloads the data folder from the shared cloud and opens it, by selecting the folder or by dragging in the folder or a ZIP file. Saving creates a download. Afterwards the program explains the upload and shows a reminder until it is confirmed. The program does not depend on a cloud provider.",
+      "kind": "functional",
+      "status": "implemented",
+      "rationale": "A local web page can neither access the cloud nor decide where files are saved.",
+      "related": [
+        "ORG-001",
+        "ORG-006",
+        "DATA-001"
+      ]
+    },
+    {
+      "id": "ORG-014",
+      "title": "Change history",
+      "description": "The page \"Changes\" shows for every version who changed what, compared with the version before. Versions new since the last fetch are marked, unsaved changes are listed separately, earlier versions can be restored.",
+      "kind": "functional",
+      "status": "implemented",
+      "related": [
+        "DATA-001"
+      ]
+    },
+    {
+      "id": "ORG-015",
+      "title": "Version numbers of the program",
+      "description": "Versions are written x.y.z: x for something fundamentally different or a new data format, y for a new feature, z for a bug fix.",
+      "kind": "convention",
+      "status": "implemented",
+      "related": [
+        "UI-004"
+      ]
+    },
+    {
+      "id": "ORG-016",
+      "title": "Preparing and holding a meeting",
+      "description": "For a meeting date the program shows topic, place and agenda, then the open tasks project by project, in the order of the projects page. Each project shows its key date and the number of tasks in the backlog and without a date, and its milestones up to the next meeting. Its tasks are sorted by date: first the backlog up to the meeting, then what is due until the next meeting, and last all open tasks without a date, because the meeting has to set one. A task edited during the meeting stays visible until the page or the meeting date changes. Projects with nothing to show are named in one line at the end. Status, assignments and notes can be edited there directly. The list can be printed.",
+      "kind": "functional",
+      "status": "implemented"
+    },
+    {
+      "id": "ORG-017",
+      "title": "References in descriptions",
+      "description": "A formatted text (UI-020) can refer to tasks, projects, work packages, milestones and people. Typing \"@\" or clicking the icon offers matching entries, found by name or by number (ORG-018): people whose name starts with the typed text first, then those of the same project. The reference always shows the current name, except for people preceded by the number, for example \"ID0001 - Book the hall\". A click opens the entry, and a deleted entry is shown as such. A task lists all tasks, projects and meetings that mention it, so that it is clear what depends on it.",
+      "kind": "functional",
+      "status": "implemented",
+      "related": [
+        "ORG-018",
+        "UI-012",
+        "DATA-001"
+      ]
+    },
+    {
+      "id": "ORG-018",
+      "title": "Short numbers",
+      "description": "Every project, work package, milestone and task has a short number such as ID0001 (at least four digits) that is unique in the whole plan, never changes and is not used again after deleting. It is shown with the entry, a click copies it to the clipboard, and the search finds it. If two people working in parallel give the same number, the older entry keeps it when merging, the other one gets a new number and the program says so.",
+      "kind": "functional",
+      "status": "implemented",
+      "rationale": "Titles can occur several times in different projects. Without a server, numbers cannot be reserved.",
+      "related": [
+        "ORG-006",
+        "ORG-017"
+      ]
+    },
+    {
+      "id": "ORG-019",
+      "title": "Confirming changes",
+      "description": "To protect against accidental changes, a changed task shows the old and the new values right away and asks to apply or discard them, in the list as well as in the open task. Only applied changes become part of the plan. The pages with projects (including work packages and milestones), people and meeting dates collect their changes, also of the order, and ask at the bottom of the page. Adding an entry counts at once, deleting has its own question. Closing the task, opening another one from it, changing the page, fetching and saving ask about changes that are still open. Notes / comments are not part of this, they are added with their own button.",
+      "kind": "functional",
+      "status": "implemented",
+      "related": [
+        "UI-020"
+      ]
+    },
+    {
+      "id": "ORG-020",
+      "title": "Deciding about conflicts",
+      "description": "If two people change the same field at the same time, merging asks nobody. The previous value stays, and both new values are saved with their author and time. The people responsible for the project see the case on their dashboard and choose one of the values or the previous one; for everybody else it is shown as \"Decision needed\" at the entry. Without people responsible, and for people and meeting dates, everyone may decide. People responsible decide even if they are involved themselves. The page \"Changes\" shows who decided what. As everyone chooses their own name, this is an agreement, not a protection.",
+      "kind": "functional",
+      "status": "implemented",
+      "rationale": "Otherwise whoever happens to open the folder next decides about the work of others.",
+      "related": [
+        "ORG-006",
+        "ORG-014"
+      ]
+    },
+    {
+      "id": "ORG-021",
+      "title": "Completing projects",
+      "description": "A project can be completed, for example a seminar that takes place only once. Nothing is deleted, but the project with its tasks, work packages and milestones is no longer shown on other pages, in filters and in suggestions. The page \"Projects\" lists completed projects at the bottom, where everything can be looked up but not changed. A completed project can be reopened. The page \"Changes\" still shows its history.",
+      "kind": "functional",
+      "status": "implemented",
+      "rationale": "The tasks of an earlier seminar help to plan the next one.",
+      "related": [
+        "ORG-014"
+      ]
+    },
+    {
+      "id": "ORG-022",
+      "title": "No copy of the plan in the browser after saving",
+      "description": "Idea, not decided yet: the browser's storage (localStorage) keeps the plan only while there are unsaved changes. After saving, only technical details stay there, such as the IDs of the known versions, the upload still to be done and the ID of the person chosen last. New versions are still marked on the page \"Changes\". At present a full copy of the version opened last stays in the browser.",
+      "kind": "functional",
+      "status": "draft",
+      "rationale": "The copy is not encrypted and contains names and email addresses. This matters on shared computers, and Chrome and Edge usually share this storage between all HTML files opened locally.",
+      "related": [
+        "ORG-014",
+        "DATA-001"
+      ]
+    },
+    {
+      "id": "UI-001",
+      "title": "Simple to use",
+      "description": "The interface is made for volunteers without training: few controls per page, plain language, explanations where they are needed, no technical terms.",
+      "kind": "design",
+      "status": "implemented",
+      "rationale": "The users are volunteers who open the program only occasionally."
+    },
+    {
+      "id": "UI-002",
+      "title": "Page layout",
+      "description": "A fixed top bar, a side menu on the left, the content in the middle, and a panel on the right for editing a task. Below 1600 pixels the panel lies on top of the content.",
+      "kind": "design",
+      "status": "implemented",
+      "related": [
+        "UI-003",
+        "UI-004",
+        "UI-012"
+      ]
+    },
+    {
+      "id": "UI-003",
+      "title": "Top bar",
+      "description": "The top bar contains only the most important things. Left: logo and name, date, time, calendar week and the version stamp of the opened data including seconds. Centre: search. Right: name of the user, \"Fetch data\", \"Save\".",
+      "kind": "design",
+      "status": "implemented",
+      "related": [
+        "ORG-012",
+        "UI-013"
+      ]
+    },
+    {
+      "id": "UI-004",
+      "title": "Side menu",
+      "description": "The menu shows icons and can be opened to show labels as well; the choice is remembered. Order: dashboard, tasks, schedule, meeting, meeting dates, projects, people, changes. Help and, at the very bottom, the program version are separate from these.",
+      "kind": "design",
+      "status": "implemented",
+      "related": [
+        "ORG-015"
+      ]
+    },
+    {
+      "id": "UI-005",
+      "title": "Colours of the states",
+      "description": "Every state has one colour, used everywhere: open light yellow #ffec99, in progress light green #bfe5c6, done green #2e8b45 with white text, cancelled grey #e4e7ec, not started orange #f59f00, overdue red #d32f2f with white text, no date violet #d6c3f7, no key date blue #b5d3f7. The state is always written out as well, so nobody depends on the colour alone.",
+      "kind": "design",
+      "status": "implemented",
+      "related": [
+        "ORG-005"
+      ]
+    },
+    {
+      "id": "UI-006",
+      "title": "Visual style",
+      "description": "White cards with thin borders and rounded corners on a light grey background, dark blue text, blue for buttons and selection. The top bar and the side menu have the ORDO colours: background ivory #e9e5d8, text and icons ink #152638, search field amber #f18d46. The system font is used; there are no embedded fonts and no animations beyond short transitions. All colours are defined once as CSS variables at the top of style.css, apart from a few shades used only once.",
+      "kind": "design",
+      "status": "implemented",
+      "related": [
+        "UI-005"
+      ]
+    },
+    {
+      "id": "UI-007",
+      "title": "Dashboard",
+      "description": "From top to bottom: next meeting and next key date; tiles counting tasks that are overdue, not started, starting within 2 weeks, and without a date; the user's own tasks for the next 6 weeks; for every project the user is responsible for, the latest five changes with author and time; all projects with key date, next milestone and progress. Tiles and projects lead to the matching tasks.",
+      "kind": "design",
+      "status": "implemented"
+    },
+    {
+      "id": "UI-008",
+      "title": "Task list",
+      "description": "Tasks are grouped by project and sorted by date. Every row shows state, title, project and work package, people assigned, period and the latest note; status and assignments can be changed there. Filters: project, work package, person, state, type.",
+      "kind": "design",
+      "status": "implemented"
+    },
+    {
+      "id": "UI-009",
+      "title": "Schedule",
+      "description": "A timeline with calendar weeks and a line for today. Projects, work packages and tasks are indented below each other and can be opened and closed, one by one or all together. The people assigned have a column of their own. Titles wrap and are never cut off. Key dates are marked with a star, milestones with a diamond and, when the project is open, a row of their own. Zoom: year, half-year, quarter. Filters: person, project, state.",
+      "kind": "design",
+      "status": "implemented"
+    },
+    {
+      "id": "UI-010",
+      "title": "Tasks without a date in the schedule",
+      "description": "The schedule shows all tasks, including those without a date. Unfinished tasks without a date have a light background in the colour of their state.",
+      "kind": "design",
+      "status": "implemented",
+      "related": [
+        "UI-005",
+        "UI-009"
+      ]
+    },
+    {
+      "id": "UI-011",
+      "title": "Legend",
+      "description": "The schedule explains the colours in three groups: task status, time, date missing. The help page explains every state in one sentence.",
+      "kind": "design",
+      "status": "implemented",
+      "related": [
+        "UI-005"
+      ]
+    },
+    {
+      "id": "UI-012",
+      "title": "Editing a task",
+      "description": "A click on a task opens it in the panel. Order of the fields: task title; description; status; project; work package; people assigned; type; dates; notes / comments; if there are any, what mentions this task; the button to delete it at the very bottom. For recurring tasks, the key date of the project and the calculated dates of the task with calendar week are shown side by side below the date fields. The dates of the task are recalculated while typing. The title is always as high as its content. There are no fields for channel, needs or provides.",
+      "kind": "design",
+      "status": "implemented",
+      "rationale": "Only fields that are really used. Notes grow over time and would push the other fields down."
+    },
+    {
+      "id": "UI-013",
+      "title": "Search",
+      "description": "The search in the top bar finds tasks from every page, including finished ones. It covers title, description, project, work package, people and notes.",
+      "kind": "functional",
+      "status": "implemented"
+    },
+    {
+      "id": "UI-014",
+      "title": "Projects page",
+      "description": "Projects are listed in a table with key date, its meaning, people responsible and progress. An open project shows from top to bottom: remark / description, work packages, milestones, and the buttons to restart and to delete it. Arrow buttons on the right move a project or a work package up or down. This order is part of the shared data; that of the projects also applies to tasks, schedule and meeting, that of the packages to the schedule and to the selection in a task. If two people work in parallel, a new order made by only one of them is kept; if both changed it, the order of the person merging applies. The work packages open below their project as a list, not as tiles. The tasks of each package, and those without a package, open below it and can be edited there. New tasks can be added directly to a package. The milestones of the project are listed below its packages. A missing key date that tasks are waiting for is highlighted.",
+      "kind": "design",
+      "status": "implemented",
+      "related": [
+        "ORG-011"
+      ]
+    },
+    {
+      "id": "UI-015",
+      "title": "Help page",
+      "description": "The four steps fetch, edit, save and upload are shown first, then the colours, then short sections on single topics.",
+      "kind": "design",
+      "status": "implemented",
+      "related": [
+        "ORG-013"
+      ]
+    },
+    {
+      "id": "UI-016",
+      "title": "Screen sizes",
+      "description": "The layout works from 13-inch laptops up to large monitors. Phones and tablets are not a target.",
+      "kind": "design",
+      "status": "implemented",
+      "related": [
+        "ORG-009"
+      ]
+    },
+    {
+      "id": "UI-017",
+      "title": "Keyboard and accessibility",
+      "description": "Controls have labels and a visible focus. Ctrl or Cmd + S saves, Escape closes the panel. The focus stays in place when the page is redrawn.",
+      "kind": "design",
+      "status": "implemented"
+    },
+    {
+      "id": "UI-018",
+      "title": "Confirmation before losing something",
+      "description": "Deleting an entry, restoring a version, restarting a project and opening a different plan have to be confirmed. The dialogue says what happens. Single notes are deleted without asking.",
+      "kind": "design",
+      "status": "implemented"
+    },
+    {
+      "id": "UI-019",
+      "title": "Own appearance for every group",
+      "description": "Name and logo of the organisation appear on the start page, in the top bar and in the browser tab. Without a logo of its own a group gets a neutral icon.",
+      "kind": "design",
+      "status": "implemented",
+      "related": [
+        "ORG-002"
+      ]
+    },
+    {
+      "id": "UI-020",
+      "title": "Formatted text",
+      "description": "Description and notes / comments of a task, remark / description of a project and the agenda of a meeting are written in the same kind of field: always as high as its content, with bold and struck-through text, bulleted and numbered lists and references. Common icons for these appear as the first line inside the field, but only while writing. \"- \" or \"1. \" at the start of a line also begins a list. The text is stored as plain text with marks, never as HTML. A new note is confirmed with a button or Ctrl or Cmd + Enter; a note not yet confirmed is highlighted and added when saving.",
+      "kind": "design",
+      "status": "implemented",
+      "related": [
+        "ORG-017",
+        "UI-012"
+      ]
+    },
+    {
+      "id": "DATA-001",
+      "title": "One file per version",
+      "description": "The data is stored in the folder DATABASE, separate from the program. Every save creates a new file `Organiser-Data_<date>_<time>.json` with the IDs of all its ancestors; existing files are never overwritten.",
+      "kind": "functional",
+      "status": "implemented"
+    },
+    {
+      "id": "DATA-002",
+      "title": "Test data stays local",
+      "description": "`tests/testdata/` contains synthetic data (`synthetic/DATABASE`) or real data (`real/DATABASE`). Neither is committed.",
+      "kind": "convention",
+      "status": "implemented",
+      "related": [
+        "DATA-003",
+        "REPO-002"
+      ]
+    },
+    {
+      "id": "DATA-003",
+      "title": "Synthetic data",
+      "description": "A script generates fictional data covering every state and a conflict between two parallel versions.",
+      "kind": "functional",
+      "status": "implemented",
+      "related": [
+        "DATA-002"
+      ]
+    },
+    {
+      "id": "DATA-004",
+      "title": "Conversion of the old format",
+      "description": "A script converts the data files of the predecessor (data format 3) and keeps versions and history.",
+      "kind": "functional",
+      "status": "implemented",
+      "related": [
+        "DATA-001"
+      ]
+    },
+    {
+      "id": "REPO-001",
+      "title": "British English",
+      "description": "Everything in the repository is written in British English. Exceptions: language files in `locales/` and the names of the old data format in the conversion script and its test.",
+      "kind": "convention",
+      "status": "implemented"
+    },
+    {
+      "id": "REPO-002",
+      "title": "No personal data",
+      "description": "Personal data of real people is never committed.",
+      "kind": "convention",
+      "status": "implemented",
+      "related": [
+        "DATA-002"
+      ]
+    },
+    {
+      "id": "REPO-003",
+      "title": "Folder structure",
+      "description": "The repository consists of .vscode, doc, requirements, scripts, src and tests.",
+      "kind": "convention",
+      "status": "implemented"
+    },
+    {
+      "id": "REPO-004",
+      "title": "One program for all tools",
+      "description": "`ordo_light` in `src/` is the only program. Every tool is a subcommand; the Organiser is the first one.",
+      "kind": "convention",
+      "status": "implemented",
+      "related": [
+        "ORG-002"
+      ]
+    },
+    {
+      "id": "REPO-005",
+      "title": "Line endings",
+      "description": "All text files use LF line endings.",
+      "kind": "convention",
+      "status": "implemented"
+    },
+    {
+      "id": "REPO-006",
+      "title": "Development environment",
+      "description": "`scripts/setup-dev.sh` creates a disposable virtual environment in `.venv` from scratch.",
+      "kind": "convention",
+      "status": "implemented"
+    },
+    {
+      "id": "REPO-007",
+      "title": "Tests in real browsers",
+      "description": "`scripts/check-browsers.sh` finds the installed browsers, says what is missing and how to set it up, and tests the Organiser in the others. All scripts name missing requirements clearly and never install a program without being asked.",
+      "kind": "convention",
+      "status": "implemented",
+      "related": [
+        "REPO-006"
+      ]
+    }
+  ]
+}
